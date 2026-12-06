@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — angelb1tten</title>
+<meta name="description" content="Start a website project with angelb1tten.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,500;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if (!('onpagereveal' in window)) document.documentElement.classList.add('fade');</script>
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="contact">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1d2318; font-size: 15px">
+<div style="background: linear-gradient(#b9e05a,#93c33a); color: #1d3a08; text-align: center; padding: 9px 16px; font-family: Inter, sans-serif; font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: 1px">40% off your first order until 31 Jan 2027 — free consultation via X DM ✦</div>
+<header style="max-width: 1100px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1d2318">
+<span aria-hidden="true" style="font-size: 34px; line-height: 1">🍎</span>
+<span style="font-family: Futura, 'Futura PT', Jost, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1.5px">angelb1tten</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-family: Futura, 'Futura PT', Jost, sans-serif; font-size: 19px">
+<a href="index.html" style="padding: 8px 14px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; color: #1d2318; text-decoration: none">home</a>
+<a href="packages.html" style="padding: 8px 14px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; color: #1d2318; text-decoration: none">packages</a>
+<a href="portfolio.html" style="padding: 8px 14px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; color: #1d2318; text-decoration: none">portfolio</a>
+<a href="process.html" style="padding: 8px 14px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; color: #1d2318; text-decoration: none">process</a>
+<a href="contact.html" aria-current="page" style="padding: 8px 14px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; border-radius: 22px; background: #e3262e; color: #fff; text-decoration: none">contact</a>
+</nav>
+</header>
+
+<main style="max-width: 1100px; margin: 0 auto; padding: 8px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; text-align: center; font-family: Futura, 'Futura PT', Jost, sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); letter-spacing: -2.5px; line-height: 1; padding-top: 8px">let's <span style="color: rgb(227, 38, 46); font-style: italic">talk :)</span></h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Project enquiry" class="dots" style="flex: 999 1 520px; min-width: 0; border-radius: 22px; padding: 24px; background-color: #dff0bf; background-image: none">
+<div style="background: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div data-if="sent" hidden>
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 10px; text-align: center">
+<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 28px; background: #3b7413; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="font-family: Futura, 'Futura PT', Jost, sans-serif; font-weight: 700; font-size: 26px">thank you — got it!</div>
+<div style="color: #4a5245; font-size: 14px">I'll get back to you soon. For a faster reply, DM me on X.</div>
+<button type="button" data-action="reset" class="pill" style="min-height: 44px; padding: 0 20px; border-radius: 22px; cursor: pointer; font: 600 14px Inter, sans-serif; color: #1d2318">Send another</button>
+</div>
+</div>
+<div data-if="notSent">
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Your name<input class="field" id="f-name" type="text" placeholder="Name or nickname"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">How can I reach you?<input class="field" id="f-reach" type="text" placeholder="X handle, email or WhatsApp"></label>
+</div>
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-size: 13px; font-weight: 600; margin-bottom: 8px">I'm a…</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button type="button" aria-pressed="true" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: #e3262e; color: #fff; border: 1px solid #b5121b">Shop</button>
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Creator</button>
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Personal project</button>
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Student</button>
+
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>Package</span>
+<select class="field" id="f-package"><option>Neocities starter</option><option>Showcase</option><option>Portfolio</option><option>Catalog</option><option>Redesign</option><option>Not sure yet</option></select>
+</label>
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Budget</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Rp100k – 250k</button>
+
+<button type="button" aria-pressed="true" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: #3b7413; color: #fff; border: 1px solid #2f6110">Rp250k – 500k</button>
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Rp500k – 1jt</button>
+
+<button type="button" aria-pressed="false" data-action="pick" style="min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer; font: 600 13px Inter, sans-serif; background: linear-gradient(#fbfcfd,#cdd3db); color: #1d2318; border: 1px solid #9aa3ae">Over Rp1jt</button>
+
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tell me about your project<textarea class="field" id="f-message" rows="5" placeholder="What is it for? Any websites or vibes you love? Do you already have a domain?" style="resize: vertical"></textarea></label>
+<button type="button" data-action="send" style="align-self: flex-start; min-height: 46px; padding: 0 28px; border-radius: 23px; border: 1px solid #b5121b; background: #e3262e; color: #fff; cursor: pointer; font: 600 15px Inter, sans-serif">Send enquiry</button>
+</div>
+</div>
+</section>
+
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="gloss" style="border-radius: 14px; color: #fff; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: Futura, 'Futura PT', Jost, sans-serif; font-weight: 700; font-size: 22px">fastest on X</div>
+<div style="font-size: 14px; line-height: 1.45">DM me for a free consultation. Send your idea, references and budget.</div>
+<a href="https://x.com/angelb1tten" target="_blank" rel="noopener" class="pill" style="min-height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #1d2318; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg>@angelb1tten</a>
+</div>
+<div class="pill" style="border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#f4f6f8,#dfe3e8); font-size: 14px">
+<div style="background: #fff; border: 1px solid #c3c9d1; border-radius: 8px; padding: 10px 12px"><div style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #5a6270">STARTING FROM</div>Rp100k</div>
+<div style="background: #fff4f3; border: 2px dashed #e3262e; border-radius: 8px; padding: 10px 12px"><div style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #b5121b">FIRST ORDER</div><b>40% off</b> until 31 January 2027</div>
+<div style="background: #fff; border: 1px solid #c3c9d1; border-radius: 8px; padding: 10px 12px"><div style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #5a6270">EMAIL</div><a href="mailto:angelbitten304@gmail.com">angelbitten304@gmail.com</a></div>
+<div style="background: #fff; border: 1px solid #c3c9d1; border-radius: 8px; padding: 10px 12px"><div style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #5a6270">AFTER LAUNCH</div>2 weeks of free minor changes</div>
+
+</div>
+</aside>
+</div>
+</main>
+
+<footer style="margin-top: 40px; border-top: 4px solid #a6d63c; padding: 22px 24px 32px; text-align: center; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4a5245">
+<div style="font-family: Futura, 'Futura PT', Jost, sans-serif; font-size: 17px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px"><a href="index.html">home</a><a href="packages.html">packages</a><a href="portfolio.html">portfolio</a><a href="process.html">process</a><a href="contact.html">contact</a></div>
+<div>© 2026 angelb1tten · <a href="https://x.com/angelb1tten" target="_blank" rel="noopener">x.com/angelb1tten</a> · <a href="mailto:angelbitten304@gmail.com">angelbitten304@gmail.com</a></div>
+</footer>
+</div>
+</body>
+</html>

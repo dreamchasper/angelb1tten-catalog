@@ -1,0 +1,56 @@
+/* angelb1tten — shared styles
+   Most layout lives inline on each element (exported from the Figma-style canvas).
+   Shared pieces — colours, glossy buttons, polka dots, transitions — live here. */
+
+/* ---------- Page transitions (smooth dissolve) ---------- */
+
+/* Browsers with cross-document View Transitions (Chrome, Edge, Safari 18.2+):
+   pages cross-fade into each other automatically. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: ease; }
+
+/* Other browsers: js/main.js adds .fade to <html>, pages fade in on load
+   and fade out before leaving. */
+@keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
+.fade body { animation: dissolve 0.5s ease both; }
+.fade body.leaving { opacity: 0; transition: opacity 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .fade body { animation: none; }
+  .fade body.leaving { transition: none; }
+  * { transition: none !important; }
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; }
+img { max-width: 100%; }
+a { color: #2f6110; }
+a:hover { color: #b5121b; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #2f6ec4; outline-offset: 2px;
+}
+
+/* ---------- Y2K pieces ---------- */
+.dots  { background-color: #dff0bf; background-image: radial-gradient(#fff 2.5px, transparent 3px); background-size: 26px 26px; }
+.pill  { background: linear-gradient(#fbfcfd, #cdd3db); border: 1px solid #9aa3ae; box-shadow: inset 0 1px 0 #fff; }
+.gloss { background: linear-gradient(#6aa6ea, #2f6ec4 55%, #2a62b3); border: 1px solid #1f4f94; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+.orb   { background: radial-gradient(circle at 50% 30%, #bfe0ff, #3b7fd6 60%, #1f56a8); border: 1px solid #1b4a8f; }
+.field { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid #9aa3ae; border-radius: 8px; font: 15px Inter, sans-serif; color: #1d2318; background: #fff; }
+
+/* ---------- Show / hide blocks (tabs, FAQ answers, form states) ---------- */
+[data-if] { display: contents; }
+[data-if][hidden] { display: none !important; }
+
+/* ---------- Mobile safety nets ---------- */
+main p { width: auto !important; }      /* fixed widths from the canvas never overflow a phone */
+main h1 { height: auto !important; }
+@media (max-width: 600px) {
+  header nav { width: 100%; justify-content: space-between; }
+  header nav { gap: 0 !important; }
+  header nav a { padding-left: 8px !important; padding-right: 8px !important; font-size: 16px; }
+  main h1 { font-size: 34px !important; letter-spacing: -1.5px !important; }
+  span[style*="width: 92px"] { width: 64px !important; font-size: 12px; }  /* home package list prices */
+}
