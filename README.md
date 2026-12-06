@@ -52,5 +52,11 @@ git push -u origin main
   (`@view-transition` in `style.css`); other browsers use the fade in `main.js`.
 - **Promo end date:** the 40% offer runs until 31 Jan 2027 — remove the green top strip text,
   the banner in `packages.html`, the PROMO news item and the contact card when it ends.
-- **Contact form:** it has no server; it opens an email to angelbitten304@gmail.com with the details
-  filled in. To receive submissions directly instead, connect a form service such as Formspree.
+- **Contact form:** sent through [FormSubmit](https://formsubmit.co) to angelbitten304@gmail.com
+  (setup in `js/main.js`, see `FORM_ENDPOINT`).
+  1. Deploy the site, then send yourself one test enquiry from the live contact page.
+  2. FormSubmit emails you an activation link: click **Activate Form**. Enquiries arrive from then on.
+  3. Optional: the activation email gives you a random-string alias — replace the email in
+     `FORM_ENDPOINT` with it so your address isn't visible in the code.
+  If a send ever fails, the form offers a pre-filled email or your X DM instead.
+  Check your spam folder for the first few enquiries and mark them "not spam".
