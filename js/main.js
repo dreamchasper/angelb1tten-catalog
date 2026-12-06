@@ -1,5 +1,3 @@
-// angelb1tten — small bits of interactivity. No libraries needed.
-
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -15,11 +13,9 @@ if (document.documentElement.classList.contains('fade')) {
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = url.href; }, 250);
   });
-  // coming back with the browser's back button
   window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 }
 
-/* ---------- Home: monitor slideshow + "now showing" ---------- */
 const slidesData = $('#slides-data');
 if (slidesData) {
   const sites = JSON.parse(slidesData.textContent);
@@ -46,7 +42,6 @@ if (slidesData) {
   start();
 }
 
-/* ---------- Home: PACKAGES / NEWS tabs ---------- */
 const tabs = [['showPkg', 'onPkg'], ['showNews', 'onNews']];
 if ($('[data-action="showPkg"]')) {
   const select = (active) => tabs.forEach(([btn, panel]) => {
@@ -59,7 +54,6 @@ if ($('[data-action="showPkg"]')) {
   tabs.forEach(([btn]) => $(`[data-action="${btn}"]`).addEventListener('click', () => select(btn)));
 }
 
-/* ---------- Process: FAQ accordion (one open at a time) ---------- */
 const faqButtons = $$('[data-action="toggle"]');
 faqButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -75,7 +69,6 @@ function setFaq(btn, open) {
   if (sign) { sign.textContent = open ? '−' : '+'; sign.style.background = open ? '#e3262e' : '#3b7413'; }
 }
 
-/* ---------- Contact: choice chips ---------- */
 const OFF = { background: 'linear-gradient(#fbfcfd,#cdd3db)', color: '#1d2318', borderColor: '#9aa3ae' };
 const chipGroups = new Map();
 $$('[data-action="pick"]').forEach((chip) => {
@@ -93,12 +86,6 @@ $$('[data-action="pick"]').forEach((chip) => {
   });
 });
 
-/* ---------- Contact: send enquiry through FormSubmit ---------- */
-// Submissions are emailed to EMAIL by https://formsubmit.co (free, no account).
-// The very first submission sends an activation email to this address: click
-// "Activate Form" in it once, and every enquiry after that lands in your inbox.
-// After activating, FormSubmit also gives you a random-string alias you can put
-// in FORM_ENDPOINT instead of the email, so the address isn't visible in the code.
 const EMAIL = 'angelbitten304@gmail.com';
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
 
@@ -110,13 +97,11 @@ if (sendBtn) {
     $('[data-if="notSent"]').hidden = sent;
   };
 
-  // honeypot: hidden field only bots fill in
   const honey = Object.assign(document.createElement('input'), { type: 'text', name: '_honey', tabIndex: -1, autocomplete: 'off' });
   honey.setAttribute('aria-hidden', 'true');
   honey.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
   sendBtn.after(honey);
 
-  // status line under the button (errors / sending)
   const status = Object.assign(document.createElement('p'), { role: 'status' });
   status.style.cssText = 'margin:0;font-size:13px;color:#b5121b;min-height:1em';
   honey.after(status);
