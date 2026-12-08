@@ -1,0 +1,41 @@
+/* angelb1tten — shared styles
+   Each page keeps its own look inline (exported from the design canvas);
+   this file holds what every page shares. */
+
+/* ---------- Smooth dissolve between pages ---------- */
+
+/* Chrome, Edge, Safari 18.2+: the browser cross-fades the two pages. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: ease; }
+
+/* Other browsers: <html class="fade"> is set in each page's <head>;
+   pages fade in on load and js/main.js fades them out before leaving. */
+@keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
+.fade body { animation: dissolve 0.5s ease both; }
+.fade body.leaving { opacity: 0; transition: opacity 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .fade body { animation: none; }
+  .fade body.leaving { transition: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+button, input, select, textarea { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #5ab4ff; outline-offset: 2px;
+}
+
+/* ---------- Show / hide blocks (tabs, faq answers, form states, badges) ---------- */
+[data-if] { display: contents; }
+[data-if][hidden] { display: none !important; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 420px) {
+  nav[aria-label="Main"] a, nav[aria-label="Pages"] a { font-size: 9px !important; }
+  h1 { font-size: 18px !important; }
+}
