@@ -64,7 +64,9 @@ $$('[data-action="pick"]').forEach((btn) => {
     const on = $('[aria-pressed="true"]', group);
     const off = $$('[data-action="pick"]', group).find((b) => b.getAttribute('aria-pressed') !== 'true');
     const look = (b) => b && { background: b.style.background, color: b.style.color, textShadow: b.style.textShadow };
-    segGroups.set(group, { on: look(on), off: look(off) });
+    // groups can start with nothing picked, so keep a default "picked" look
+    const ON = { background: 'linear-gradient(#5f8fe0, #2f66c9 50%, #2257bd 50%, #2c63c6)', color: '#fff', textShadow: '0 -1px 0 rgba(0,0,0,0.35)' };
+    segGroups.set(group, { on: look(on) || ON, off: look(off) });
   }
   btn.addEventListener('click', () => {
     const { on, off } = segGroups.get(group);
@@ -155,9 +157,9 @@ if (sendBtn) {
     const data = {
       Name: name,
       Contact: reach,
-      "I'm a": picked(0),
+      "I'm a": picked(0) || 'not picked',
       Package: $('#f-package').value,
-      Budget: picked(1),
+      Budget: picked(1) || 'not picked',
       Message: message,
       _subject: `New website enquiry from ${name}`,
       _template: 'table'
